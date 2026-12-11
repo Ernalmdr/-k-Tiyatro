@@ -1,0 +1,31 @@
+# Dependencies & Build outputs
+node_modules/
+dist/
+web/dist/
+backend/target/
+
+# Flutter / Dart
+frontend/.dart_tool/
+frontend/.packages
+frontend/build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+
+# Local Databases & Runtime Data
+server/data/*.sqlite
+server/data/*.sqlite-*
+*.db
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS / IDE files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

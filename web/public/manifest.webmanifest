@@ -1,0 +1,10 @@
+{
+  "name": "İKÇÜ Tiyatro Topluluğu",
+  "short_name": "İKÇÜ Tiyatro",
+  "description": "İzmir Kâtip Çelebi Üniversitesi Tiyatro Topluluğu Sahne, Prova ve Dinamik QR Yoklama Uygulaması",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf9f3",
+  "theme_color": "#430007",
+  "lang": "tr"
+}

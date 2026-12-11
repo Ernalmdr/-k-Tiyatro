@@ -1,0 +1,43 @@
+# İKÇÜ Tiyatro Topluluk Uygulaması - Docker Ortamı
+# Bu dosya PostgreSQL 16 ve Spring Boot Backend API servislerini tek komutla başlatır.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ikcu_tiyatro_db
+    restart: always
+    environment:
+      POSTGRES_DB: ikcu_tiyatro_db
+      POSTGRES_USER: ikcu_user
+      POSTGRES_PASSWORD: ikcu_password_2026
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ikcu_user -d ikcu_tiyatro_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ikcu_tiyatro_api
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ikcu_tiyatro_db
+      SPRING_DATASOURCE_USERNAME: ikcu_user
+      SPRING_DATASOURCE_PASSWORD: ikcu_password_2026
+      JWT_SECRET: IkcuTiyatroTopluluguSecretKeyForJwtSigningMustBeVeryLongAndSecure2026
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+    driver: local

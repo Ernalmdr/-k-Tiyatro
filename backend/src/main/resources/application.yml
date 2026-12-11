@@ -1,0 +1,28 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: ikcu-tiyatro-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/ikcu_tiyatro_db}
+    username: ${SPRING_DATASOURCE_USERNAME:ikcu_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:ikcu_password_2026}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+app:
+  jwt:
+    # 256-bit base64/hex secret for HMAC-SHA256 signature
+    secret: ${JWT_SECRET:IkcuTiyatroTopluluguSecretKeyForJwtSigningMustBeVeryLongAndSecure2026}
+    expiration-ms: 86400000 # 24 hours for session auth
+    qr-expiration-seconds: 90 # 90 seconds lifetime for secure dynamic attendance QR codes
